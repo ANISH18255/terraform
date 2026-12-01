@@ -1,13 +1,14 @@
 # Demo File
 
-A small starter repository with a static page and an AWS Terraform example.
+A small starter repository with a static page and Terraform examples for AWS.
 
 ## Static page
 
 - `index.html` — a simple page. Open it in a browser to view it.
 
-## Terraform EC2 demo
+## Terraform examples
 
-`main.tf` defines one `t3.micro` EC2 instance in `ap-south-1` with no public IP. AWS charges may apply while the instance is running. From this folder, use `terraform init`, `terraform plan`, and `terraform apply` to manage it. Run `terraform destroy` when finished.
+- The repository root contains a basic EC2 example.
+- [`custom-vpc-lab/`](custom-vpc-lab/) contains the custom VPC lab with a public subnet, internet gateway, route table, security group, and Ubuntu EC2 server.
 
 Terraform state and local credential files are excluded by `.gitignore`; do not commit AWS credentials or `terraform.tfstate`.
