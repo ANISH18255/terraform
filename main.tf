@@ -10,19 +10,15 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-south-1"
+  region = var.aws_region
 }
 
 resource "aws_instance" "demo" {
-  ami                         = "resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
-  instance_type               = "t3.micro"
-  associate_public_ip_address = false
+  ami                         = var.ami_ssm_parameter
+  instance_type               = var.instance_type
+  associate_public_ip_address = var.associate_public_ip_address
 
   tags = {
-    Name = "terraform-demo"
+    Name = var.instance_name
   }
-}
-
-output "instance_id" {
-  value = aws_instance.demo.id
 }
